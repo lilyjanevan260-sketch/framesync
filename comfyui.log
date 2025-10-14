@@ -1,0 +1,34 @@
+[START] Security scan
+[DONE] Security scan
+## ComfyUI-Manager: installing dependencies. (GitPython)
+## ComfyUI-Manager: installing dependencies done.
+** ComfyUI startup time: 2025-10-14 07:27:24.092
+** Platform: Linux
+** Python version: 3.12.11 (main, Jun  4 2025, 08:56:18) [GCC 11.4.0]
+** Python executable: /workspace/runpod-slim/ComfyUI/.venv/bin/python
+** ComfyUI Path: /workspace/runpod-slim/ComfyUI
+** ComfyUI Base Folder Path: /workspace/runpod-slim/ComfyUI
+** User directory: /workspace/runpod-slim/ComfyUI/user
+** ComfyUI-Manager config path: /workspace/runpod-slim/ComfyUI/user/default/ComfyUI-Manager/config.ini
+** Log path: /workspace/runpod-slim/ComfyUI/user/comfyui.log
+
+Prestartup times for custom nodes:
+  60.6 seconds: /workspace/runpod-slim/ComfyUI/custom_nodes/ComfyUI-Manager
+
+Checkpoint files will always be loaded safely.
+Traceback (most recent call last):
+  File "/workspace/runpod-slim/ComfyUI/main.py", line 149, in <module>
+    import execution
+  File "/workspace/runpod-slim/ComfyUI/execution.py", line 15, in <module>
+    import comfy.model_management
+  File "/workspace/runpod-slim/ComfyUI/comfy/model_management.py", line 237, in <module>
+    total_vram = get_total_memory(get_torch_device()) / (1024 * 1024)
+                                  ^^^^^^^^^^^^^^^^^^
+  File "/workspace/runpod-slim/ComfyUI/comfy/model_management.py", line 187, in get_torch_device
+    return torch.device(torch.cuda.current_device())
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/runpod-slim/ComfyUI/.venv/lib/python3.12/site-packages/torch/cuda/__init__.py", line 971, in current_device
+    _lazy_init()
+  File "/workspace/runpod-slim/ComfyUI/.venv/lib/python3.12/site-packages/torch/cuda/__init__.py", line 319, in _lazy_init
+    torch._C._cuda_init()
+RuntimeError: CUDA driver initialization failed, you might not have a CUDA gpu.
